@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Surprise Reloaded 👑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Floating BADMASH text */
+.floating-text {
+    position: fixed;
+    font-size: 40px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.08);
+    animation: float 20s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes float {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100vw); }
+}
+
+/* Start screen */
+.start-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.start-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    background: #ff0066;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff0066;
+}
+
+/* Main content */
+.content {
+    display: none;
+    padding: 20px;
+}
+
+img {
+    width: 260px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 30px #fff;
+}
+
+.message {
+    margin-top: 30px;
+    font-size: 18px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    min-height: 200px;
+}
+
+button.extra {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #00ffcc;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* Fireworks canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="floating-text" style="top:20%;">BADMASH BADMASH BADMASH</div>
+<div class="floating-text" style="top:60%; animation-duration:30s;">GREATER NOIDA KA BADMASH</div>
+
+<div class="start-screen">
+    <h1>🎉 Surprise Reloaded 🎉</h1>
+    <button class="start-btn" onclick="startParty()">Tap if you're the Birthday King 👑</button>
+</div>
+
+<div class="content" id="mainContent">
+    <h1>HAPPY BIRTHDAY BADMASH 👑🔥</h1>
+    <img src="photo.jpeg">
+    <div class="message" id="typedText"></div>
+
+    <button class="extra" onclick="insideJoke()">Secret Message 👀</button>
+    <br>
+    <button class="extra" onclick="location.reload()">Replay 🔥</button>
+</div>
+
+<audio id="bgMusic" src="song.mp3"></audio>
+
+<script>
+const message = `Oyy birthday boyyy nvm sorry greater noida ka sabse bada badmash!🥵
+
+First of all, happy belated birthday bhaiii
+I know I’m late but you already know I’m bad at putting feelings into words and all that emotional stuff😅
+
+But fr, I just wanted to say, you are actually the best friend ever. Like we met through worst person (ayaan) and somehow became this best is Crazy. From random talks to today
+
+You have literally been there for me in everything fights, random lafde, relationship drama, even acting like a matchmaking agent for me 💀
+And the fact that I can call you at midnight and you are still there… that’s different level stuff nga
+
+Bdayparty was mad fun btw like sachme boht mast thi. Proper vibe. I enjoyed a lot. Good music, good people, good chaos 😭🤣
+
+And okay one serious thing that night when aarav was drunk and threw up, and you were there fighting for your life with the mop before aunty and bhaiya came up… I didn’t help you.
+
+I don’t even know why yrr. I just stood there like a clown. You didn’t say anything and I know you’re chill, but it’s been lowkey bothering me. If I call myself your friend, I should’ve jumped in without thinking to help you.
+So yeah… sorry for that fr. Next time no hesitation. Will clean it together fsho next time.
+
+Love you bhai
+locked in for life❤️`;
+
+let i = 0;
+function typeEffect() {
+    if (i < message.length) {
+        document.getElementById("typedText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, 20);
+    }
+}
+
+function startParty() {
+    document.querySelector(".start-screen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+    typeEffect();
+    createConfetti();
+}
+
+function createConfetti() {
+    for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ",100%,50%)";
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+    }
+}
+
+function insideJoke() {
+    alert("Best Safai Squad 2026 💀🔥 Mop ready rehna next time.");
+}
+
+/* Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 4 + 2,
+            life: 100
+        });
+    }
+}
+
+function updateFireworks() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.life--;
+
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.fillRect(p.x, p.y, 3, 3);
+
+        if (p.life <= 0) particles.splice(index,1);
+    });
+
+    requestAnimationFrame(updateFireworks);
+}
+
+setInterval(createFirework, 1500);
+updateFireworks();
+</script>
+
+</body>
+</html>
